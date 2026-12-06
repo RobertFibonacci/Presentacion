@@ -1775,6 +1775,40 @@ body.edit-mode-active [data-slide="7"] .product-card .product-note-text:empty::b
             .intro-cover .intro-cta { width: 100%; }
         }
 
+
+/* Sistema visual Prospecta: escala de Seguimiento y Frente, limitada a herramientas. */
+#prospecta-workbar,#service-bank-overlay{--ux-accent:#7553ad;--ux-ink:#302c48;--ux-muted:#756887;--ux-line:#e5dfef;--ux-soft:#f5f2fa;--ux-paper:#fff;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ux-ink)}
+#prospecta-workbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:6px 12px;background:#fff;border-bottom:1px solid var(--ux-line);flex:none;z-index:21}
+#prospecta-workbar button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:6px 8px;border:1px solid var(--ux-line);border-radius:11px;background:#fff;color:var(--ux-accent);font-weight:650;line-height:1.2;text-align:center;cursor:pointer}
+#prospecta-workbar #workbar-bank{background:linear-gradient(130deg,#f3edf9,#fff);border-color:#bda8d8}
+#prospecta-workbar svg,#service-bank-overlay button svg{width:20px;height:20px;flex:none;display:inline-block;vertical-align:middle}
+#prospecta-workbar button:focus-visible,#service-bank-overlay button:focus-visible{outline:3px solid #b9a3db;outline-offset:2px}
+#service-bank-overlay{background:#21132e70;padding:0;align-items:stretch;justify-content:flex-end}
+#service-bank-overlay .bank-modal{width:min(620px,100%);max-height:100dvh;border-radius:20px 0 0 20px;padding:16px;background:var(--ux-soft);color:var(--ux-ink);overflow:auto;overscroll-behavior:contain;scroll-padding:20px;box-shadow:-8px 0 30px #281c3d20}
+#service-bank-overlay .bank-modal h2{font-size:20px;line-height:1.3;font-weight:700;color:var(--ux-ink)}
+#service-bank-overlay .bank-modal p{font-size:14px;color:var(--ux-muted)}
+#service-bank-overlay .bank-tabs{position:sticky;top:-16px;z-index:2;background:var(--ux-soft);display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px;padding:6px 0;border-bottom:1px solid var(--ux-line)}
+#service-bank-overlay .bank-tab{flex:1;white-space:nowrap;min-height:44px;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--ux-muted);font-size:14px;font-weight:650;padding:8px 6px}
+#service-bank-overlay .bank-tab.active{border-bottom-color:var(--ux-accent);color:var(--ux-accent);background:#fff}
+#service-bank-overlay .bank-btn{min-height:44px;border:1px solid var(--ux-line);border-radius:11px;padding:9px 11px;font-size:14px;font-weight:650;color:var(--ux-accent);background:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#service-bank-overlay .bank-btn.emph{background:linear-gradient(105deg,#7040d7,#7960ce);color:white;border-color:#7040d7}
+#service-bank-overlay #bank-items-list{grid-template-columns:1fr;gap:12px}
+#service-bank-overlay #bank-items-list .bank-item{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:12px;border:1px solid var(--ux-line);border-radius:15px;background:white}
+#service-bank-overlay .bank-thumb{height:84px;border:1px solid var(--ux-line);border-radius:13px;background:linear-gradient(135deg,#f3edf9,#fff);color:var(--ux-accent)}
+#service-bank-overlay .bank-thumb svg{width:30px;height:30px}
+#service-bank-overlay .bank-item h3{font-size:16px;font-weight:650;color:var(--ux-ink)}
+#service-bank-overlay .bank-item-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border-top:1px solid var(--ux-line);padding-top:10px}
+#service-bank-overlay .bank-item-actions button{padding:6px 4px;font-size:13px}
+#service-bank-overlay .bank-modal label{font-size:14px;font-weight:650;color:var(--ux-ink)}
+#service-bank-overlay input:not([type=checkbox]),#service-bank-overlay textarea,#service-bank-overlay select{font-size:16px;min-height:44px;border:1px solid #dcd2e9;border-radius:12px;padding:11px;scroll-margin:70px}
+#service-bank-overlay textarea{min-height:100px;line-height:1.5}
+#service-bank-overlay .bank-flag{min-height:44px;margin:0;font-weight:500}
+#service-bank-overlay .bank-footer{gap:8px}
+#service-bank-overlay #bank-message{position:sticky;bottom:0;background:var(--ux-soft);margin:8px 0 0;padding:8px 0;min-height:20px}
+@media(max-width:759px){#prospecta-workbar{padding:4px 6px;gap:4px}#prospecta-workbar button{flex-direction:column;font-size:11px;gap:3px;min-height:52px;padding:4px 2px}#service-bank-overlay{align-items:flex-end;justify-content:center}#service-bank-overlay .bank-modal{width:100%;max-height:calc(100dvh - 12px);border-radius:23px 23px 0 0;padding:14px 12px max(14px,env(safe-area-inset-bottom))}#service-bank-overlay .bank-tabs{top:-14px}#service-bank-overlay .bank-edit-grid{grid-template-columns:1fr}}
+@media(max-width:350px){#service-bank-overlay .bank-item-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#audit-observations{background:#fff;color:#302c48;border:1px solid #e5dfef;border-radius:16px;padding:16px;margin:0 0 16px;font:14px/1.5 system-ui,sans-serif;scroll-margin-top:12px}#audit-observations h3{font-size:18px!important;margin:0 0 8px}#audit-observations label{display:block;font-weight:650;margin:10px 0 4px}#audit-observations textarea{width:100%;border:1px solid #dcd2e9;border-radius:12px;padding:11px;font-size:16px;color:#302c48;background:white}#audit-observations button,.audit-bank-drop button,#bank-items-list>button{min-height:44px;border:1px solid #e5dfef;border-radius:11px;background:#f5f2fa;color:#7553ad;padding:8px 12px;margin:4px;font-weight:650;overflow-wrap:anywhere} .audit-observation-card{border:1px solid #e5dfef;border-radius:13px;padding:12px;margin:10px 0;overflow-wrap:anywhere}.audit-observation-card p{color:#756887}.audit-solution-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.audit-bank-drop{display:flex;flex-wrap:wrap;gap:4px;max-height:180px;overflow:auto}.audit-bank-drop button{text-align:left;max-width:100%}
 </style>
 </head>
 <body class="h-[100dvh] w-full flex flex-col bg-brand-dark overflow-hidden overscroll-y-none relative">
@@ -1847,6 +1881,7 @@ body.edit-mode-active [data-slide="7"] .product-card .product-note-text:empty::b
         </div>
     </header>
 
+<nav id="prospecta-workbar" aria-label="Herramientas de auditoría"><button type="button"  onclick="if(!notesVisible) toggleNotes(); switchSidebarTab('perfiles');"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/></svg><span>Perfiles</span></button><button type="button" id="workbar-bank" aria-haspopup="dialog" aria-expanded="false" onclick="openServiceBank()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="16" rx="1"/><path d="m17 5 4 14"/></svg><span>Banco de soluciones</span></button><button type="button" title="Comparación y observaciones de auditoría" onclick="goToSlide(4); renderAuditObservations(); document.getElementById('audit-observations').scrollIntoView({block:'start'});"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6m-6 4h6"/></svg><span>Observaciones</span></button><button type="button"  onclick="goToSlide(7); toggleProposalReveal(true);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6m-6 4h6m-6 4h3"/></svg><span>Cotización</span></button></nav>
     <main class="flex-1 flex relative overflow-hidden bg-pattern-dark z-10">
         
         <div id="presentation-area" class="flex-1 w-full flex flex-col items-center justify-start p-4 pt-6 md:px-8 lg:p-12 transition-all duration-300 overflow-y-auto overscroll-y-contain">
@@ -2030,6 +2065,7 @@ body.edit-mode-active [data-slide="7"] .product-card .product-note-text:empty::b
                 <h2 class="text-white text-lg font-bold tracking-widest uppercase mb-2 flex items-center justify-center gap-2"><i class="fas fa-search text-[1.1em] text-white"></i> Auditoría Competitiva</h2>
                 <h1 class="text-4xl md:text-5xl font-bold mb-8 text-white">Tú vs. La Competencia</h1>
                 
+                <section id="audit-observations" aria-label="Observaciones de auditoría"><h3>Observaciones y soluciones</h3><p>Registra los problemas detectados y vincula soluciones sin cotizarlas automáticamente.</p><form id="audit-observation-form"><label for="audit-observation-text">Problema detectado</label><textarea id="audit-observation-text" required maxlength="2000" rows="2" placeholder="Describe la observación"></textarea><button type="submit">Agregar observación</button></form><div id="audit-observation-list" aria-live="polite"></div><button type="button" onclick="guardarPerfilRapido()">Guardar perfil</button></section>
                 <div class="audit-controls" id="audit-controls" aria-label="Controles de auditoría">
                     <button type="button" id="audit-back" onclick="auditShowAll()"><i class="fas fa-th-large" aria-hidden="true"></i> Ver las tres</button>
                     <span class="audit-hint" id="audit-hint">Selecciona una tarjeta para analizarla en detalle.</span>
@@ -3881,6 +3917,7 @@ body.edit-mode-active [data-slide="7"] .product-card .product-note-text:empty::b
         }
 
         function loadCurrentState() {
+            renderAuditObservations();
             CRM_TEXT_IDS.forEach(id => {
                 const val = window.CRM_STATE['prospecta_' + id];
                 if(val !== undefined && document.getElementById(id)) document.getElementById(id).innerHTML = val;
@@ -3964,6 +4001,7 @@ body.edit-mode-active [data-slide="7"] .product-card .product-note-text:empty::b
                 CRM_ICON_IDS.forEach(id => profile.data[id] = window.CRM_STATE['prospecta_' + id] || '');
                 CRM_IMG_IDS.forEach(id => profile.data[id] = window.CRM_STATE['prospecta_' + id] || '');
                 profile.data.bank_assignments = JSON.parse(JSON.stringify(bankAssignments()));
+                profile.data.audit_observations = JSON.parse(JSON.stringify(auditObservations()));
 
                 await dbPut('profiles', profile);
                 clearProfileEdited();
@@ -4031,6 +4069,7 @@ body.edit-mode-active [data-slide="7"] .product-card .product-note-text:empty::b
                 CRM_ICON_IDS.forEach(id => profile.data[id] = window.CRM_STATE['prospecta_' + id] || '');
                 CRM_IMG_IDS.forEach(id => profile.data[id] = window.CRM_STATE['prospecta_' + id] || '');
                 profile.data.bank_assignments = JSON.parse(JSON.stringify(bankAssignments()));
+                profile.data.audit_observations = JSON.parse(JSON.stringify(auditObservations()));
                 
                 await dbPut('profiles', profile);
                 
@@ -4059,6 +4098,7 @@ body.edit-mode-active [data-slide="7"] .product-card .product-note-text:empty::b
             window.CRM_STATE['prospecta_active_profile_id'] = id; 
 
             window.CRM_STATE.prospecta_bank_assignments = {};
+            window.CRM_STATE.prospecta_audit_observations = [];
             if(profile.data) {
                 Object.keys(profile.data).forEach(key => {
                     window.CRM_STATE['prospecta_' + key] = profile.data[key];
@@ -4817,6 +4857,7 @@ body.edit-mode-active [data-slide="7"] .product-card .product-note-text:empty::b
 
         // Banco maestro: información independiente del HTML del perfil; datos locales en IndexedDB.
         // Nunca enviamos claves administrativas al navegador ni alteramos el servidor de licencias.
+        const BANK_UI_ICONS = {"library": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"5\" height=\"16\" rx=\"1\"/><rect x=\"10\" y=\"4\" width=\"5\" height=\"16\" rx=\"1\"/><path d=\"m17 5 4 14\"/></svg>", "users": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5\"/></svg>", "clipboard": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5\" y=\"5\" width=\"14\" height=\"16\" rx=\"2\"/><rect x=\"9\" y=\"3\" width=\"6\" height=\"4\" rx=\"1\"/><path d=\"M9 12h6m-6 4h6\"/></svg>", "receipt": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6m-6 4h6m-6 4h3\"/></svg>", "star": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z\"/></svg>", "plus": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg>", "gift": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"8\" width=\"18\" height=\"4\" rx=\"1\"/><path d=\"M5 12v9h14v-9M12 8v13M12 8C4 8 5 1 9 4l3 4c8 0 7-7 3-4z\"/></svg>", "clock": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>", "pen": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m4 16 12-12 4 4L8 20H4zM14 6l4 4\"/></svg>", "trash": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6m4-6v6\"/></svg>", "image": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8\" cy=\"8\" r=\"2\"/><path d=\"m3 17 6-6 4 4 3-3 5 5\"/></svg>", "times": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 6 12 12M18 6 6 18\"/></svg>", "save": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 3h13l4 4v14H3V3zM7 3v7h10V3M7 21v-7h10v7\"/></svg>", "export": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5\"/></svg>", "import": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 15V3m-4 4 4-4 4 4M4 16v5h16v-5\"/></svg>"};
         let serviceBankEntries = [];
         let serviceBankTab = 'favorites';
         let bankEditorMedia = '', bankImageGeneration = 0, bankImageBusy = false;
@@ -4830,6 +4871,14 @@ body.edit-mode-active [data-slide="7"] .product-card .product-note-text:empty::b
         function bankAssignments(){return window.CRM_STATE.prospecta_bank_assignments || {};}
         function bankSetFlag(id,key,value){const all=bankAssignments();all[id]={...all[id],[key]:value};window.CRM_STATE.prospecta_bank_assignments=all;saveCurrentState();renderServiceBankItems();}
 
+        let auditTarget = null;
+        function auditObservations(){const a=window.CRM_STATE.prospecta_audit_observations;return Array.isArray(a)?a.filter(x=>x&&typeof x.id==='string'&&typeof x.text==='string'&&Array.isArray(x.solutions)):[];}
+        function auditCommit(a){window.CRM_STATE.prospecta_audit_observations=a;saveCurrentState();renderAuditObservations();}
+        function auditButton(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;return b;}
+        function auditLink(id,serviceId){const a=auditObservations(),o=a.find(x=>x.id===id),s=serviceBankEntries.find(x=>x.id===serviceId);if(!o||!s)return;if(!o.solutions.some(x=>x.id===serviceId)){o.solutions.push({id:s.id,name:s.name,description:s.description||''});auditCommit(a);}bankNotice('Solución vinculada: '+s.name);}
+        function auditPick(id){openServiceBank();auditTarget=id;renderServiceBankItems();}
+        function renderAuditObservations(){const list=document.getElementById('audit-observation-list');if(!list)return;list.replaceChildren();const a=auditObservations();if(!a.length){list.textContent='Aún no hay observaciones registradas.';return;}for(const o of a){const card=document.createElement('article');card.className='audit-observation-card';const title=document.createElement('strong');title.textContent=o.text;const status=document.createElement('p');status.textContent=o.solutions.length?'Solución asignada · '+o.solutions.length:'Problema detectado · sin solución';card.append(title,status);for(const s of o.solutions){const row=document.createElement('div');row.className='audit-solution-row';const name=document.createElement('span');name.textContent=s.name;row.append(name,auditButton('Desvincular',()=>{o.solutions=o.solutions.filter(x=>x.id!==s.id);auditCommit(a);}));card.append(row);}card.append(auditButton('Asignar solución',()=>auditPick(o.id)),auditButton('Editar',()=>{const text=prompt('Editar observación',o.text);if(text&&text.trim()){o.text=text.trim().slice(0,2000);auditCommit(a);}}),auditButton('Eliminar',()=>{if(confirm('¿Eliminar esta observación y sus vínculos? La cotización no cambiará.'))auditCommit(a.filter(x=>x.id!==o.id));}));card.ondragover=e=>{if(e.dataTransfer.types.includes('application/x-prospecta-service'))e.preventDefault();};card.ondrop=e=>{const id=e.dataTransfer.getData('application/x-prospecta-service');if(id){e.preventDefault();auditLink(o.id,id);}};list.append(card);}}
+        document.getElementById('audit-observation-form').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('audit-observation-text'),text=input.value.trim();if(!text)return;auditCommit([...auditObservations(),{id:bankId(),text,solutions:[]}]);input.value='';});
         const BANK_CONFIG_ID = 'prospecta_master_service_bank_v1';
         function bankText(value, max = 700) { return String(value ?? '').trim().slice(0,max); }
         function bankMoney(v) { const n=Number(v);return Number.isFinite(n)&&n>=0 ? Math.round(n*100)/100 : 0; }
@@ -4849,11 +4898,13 @@ body.edit-mode-active [data-slide="7"] .product-card .product-note-text:empty::b
             catch(e){console.error('Banco maestro: guardado',e);bankNotice('No se pudo guardar el catálogo.');return false;}
         }
         function openServiceBank() {
-            if (!isEditMode) {showAppToast('Activa Modo Edición para construir tu propuesta.');return;}
+            auditTarget=null;
             const overlay=document.getElementById('service-bank-overlay');overlay.classList.add('open');
-            switchServiceBankTab('favorites');
+            document.getElementById('workbar-bank').setAttribute('aria-expanded','true');
+            switchServiceBankTab('all');
+            document.getElementById('bank-close').focus({preventScroll:true});
         }
-        function closeServiceBank() {document.getElementById('service-bank-overlay')?.classList.remove('open');}
+        function closeServiceBank() {auditTarget=null;document.getElementById('service-bank-overlay')?.classList.remove('open');const b=document.getElementById('workbar-bank');b.setAttribute('aria-expanded','false');b.focus({preventScroll:true});}
         function switchServiceBankTab(tab) {
             serviceBankTab=tab;
             document.querySelectorAll('[data-bank-tab]').forEach(btn=>btn.classList.toggle('active',btn.dataset.bankTab===tab));
@@ -4869,22 +4920,26 @@ body.edit-mode-active [data-slide="7"] .product-card .product-note-text:empty::b
         }
         function renderServiceBankItems() {
             const el=document.getElementById('bank-items-list');el.replaceChildren();
+            const target=auditObservations().find(x=>x.id===auditTarget);if(target){const banner=document.createElement('p');banner.textContent='Asignando a: '+target.text;el.append(banner,auditButton('Terminar asignación',()=>{auditTarget=null;renderServiceBankItems();}));}
+            const drop=document.createElement('div');drop.className='audit-bank-drop';for(const o of auditObservations()){const b=auditButton(o.text,()=>{auditTarget=o.id;renderServiceBankItems();});b.ondragover=e=>{if(e.dataTransfer.types.includes('application/x-prospecta-service'))e.preventDefault();};b.ondrop=e=>{e.preventDefault();auditLink(o.id,e.dataTransfer.getData('application/x-prospecta-service'));};drop.append(b);}if(drop.childElementCount){const hint=document.createElement('p');hint.textContent='Selecciona una observación o arrastra una solución sobre ella:';el.append(hint,drop);}
+
             const category=document.getElementById('bank-filter-category');const selected=category.value;category.replaceChildren(new Option('Todas las categorías',''),...[...new Set([...bankCategories,...serviceBankEntries.map(x=>x.category).filter(Boolean)])].map(x=>new Option(x,x)));category.value=selected;
             const query=document.getElementById('bank-search').value.trim().toLocaleLowerCase('es');
             const list=serviceBankEntries.filter(s=>(serviceBankTab!=='favorites'||s.favorite)&&(!category.value||s.category===category.value)&&(!query||[s.name,s.description,s.category,s.problems].join(' ').toLocaleLowerCase('es').includes(query))).sort((a,b)=>Number(b.favorite)-Number(a.favorite)||a.name.localeCompare(b.name,'es'));
             if(!list.length){const info=document.createElement('p');info.textContent=serviceBankTab==='favorites'?'No tienes favoritos todavía. En «Todos» puedes marcarlos con la estrella.':'Tu banco está vacío. Crea servicios o guarda una tarjeta existente.';el.appendChild(info);return;}
             list.forEach(entry=>{
-                const row=document.createElement('article');row.className='bank-item';
+                const row=document.createElement('article');row.className='bank-item';row.draggable=true;row.ondragstart=e=>{e.dataTransfer.setData('application/x-prospecta-service',entry.id);e.dataTransfer.effectAllowed='link';};
                 const content=document.createElement('div');content.style.flex='1';
                 const head=document.createElement('h3');head.textContent=entry.name;
                 const desc=document.createElement('p');desc.textContent=(entry.description||'Sin descripción')+' · Referencia '+moneyDeliverable(bankMoney(entry.price));
-                const thumb=document.createElement('div');thumb.className='bank-thumb';if(bankMedia(entry.media)){const img=document.createElement('img');img.src=entry.media;img.alt='';img.loading='lazy';thumb.append(img);}else{thumb.innerHTML='<i class="fas fa-image" aria-hidden="true"></i>';}
+                const thumb=document.createElement('div');thumb.className='bank-thumb';if(bankMedia(entry.media)){const img=document.createElement('img');img.src=entry.media;img.alt='';img.loading='lazy';thumb.append(img);}else{thumb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><path d="m3 17 6-6 4 4 3-3 5 5"/></svg>';}
                 const cat=document.createElement('p');cat.textContent=entry.category||'Sin categoría';content.append(head,cat,desc);
                 const flags=bankAssignments()[entry.id]||{};
                 for(const [key,label] of [['recommended','Recomendada'],['interest','Interés del prospecto']]){const lab=document.createElement('label');lab.className='bank-flag';const check=document.createElement('input');check.type='checkbox';check.checked=Boolean(flags[key]);check.onchange=()=>bankSetFlag(entry.id,key,check.checked);lab.append(check,document.createTextNode(label));content.append(lab);}
                 const status=document.createElement('p');const cards=[...document.querySelectorAll('#z7-products-container .product-card')].filter(c=>c.dataset.serviceBankId===entry.id);status.textContent=cards.length?cards.map(c=>({cost:'Cotizada',bonus:'Bonificación',pending:'Pendiente'}[c.dataset.deliveryType]||'Cotizada')).join(' · '):'Sin cotizar';content.append(status);
                 const actions=document.createElement('div');actions.className='bank-item-actions';
-                const make=(label,icon,fn,emph=false)=>{const b=document.createElement('button');b.type='button';b.className='bank-btn'+(emph?' emph':'');b.innerHTML='<i class="fas fa-'+icon+'"></i> '+label;b.addEventListener('click',fn);actions.appendChild(b);};
+                const make=(label,icon,fn,emph=false)=>{const b=document.createElement('button');b.type='button';b.className='bank-btn'+(emph?' emph':'');b.innerHTML=(BANK_UI_ICONS[icon]||'')+' '+label;b.addEventListener('click',fn);actions.appendChild(b);};
+                if(target)make(target.solutions.some(x=>x.id===entry.id)?'Vinculada':'Asignar solución','plus',()=>{auditLink(target.id,entry.id);renderServiceBankItems();},true);
                 make(entry.favorite?'Favorito':'Favorito +','star',()=>toggleServiceBankFavorite(entry.id));
                 make('Cotizar','plus',()=>addServiceBankToProposal(entry.id,'cost'),true);
                 make('Bono','gift',()=>addServiceBankToProposal(entry.id,'bonus'));
@@ -4960,7 +5015,7 @@ body.edit-mode-active [data-slide="7"] .product-card .product-note-text:empty::b
             const old=[...card.querySelectorAll('.bank-resources a[href]')].map(x=>x.href);bankCardResources(card,[...old,url]);saveCurrentState();
         }
         function addServiceBankToProposal(id,mode='cost') {
-            if(!isEditMode)return;
+            // El banco es una herramienta operativa también en modo presentación.
             const entry=serviceBankEntries.find(x=>x.id===id);if(!entry)return;
             addProductCard();const cards=document.querySelectorAll('#z7-products-container .product-card');const card=cards[cards.length-1];if(!card)return;
             const title=card.querySelector('.prod-title-element');if(title)title.textContent=entry.name;
@@ -4970,8 +5025,8 @@ body.edit-mode-active [data-slide="7"] .product-card .product-note-text:empty::b
             card.dataset.serviceBankId=id;card.dataset.deliveryType=mode;card.dataset.bankDetails=JSON.stringify(bankExtra(entry));
             enhanceProductChoices();const summary=card.querySelector('.product-short-description');if(summary)summary.textContent=entry.description||'';
             const note=card.querySelector('.product-note-text');if(note)note.textContent=[['Alcance',entry.includes],['Exclusiones',entry.excludes],['Requisitos y condiciones',entry.requirements]].filter(x=>x[1]).map(x=>x.join(': ')).join('\n');
-            enhanceProductChoices();calcularCotizacion();closeServiceBank();showAppToast('Agregado: '+entry.name);
-            card.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+            enhanceProductChoices();calcularCotizacion();saveCurrentState();
+            renderServiceBankItems();bankNotice('Agregado: '+entry.name);showAppToast('Agregado: '+entry.name);
         }
         function createSpecializedService(){
             if(!isEditMode)return;
@@ -5081,8 +5136,8 @@ body.edit-mode-active [data-slide="7"] .product-card .product-note-text:empty::b
 
 <div id="service-bank-overlay" class="bank-overlay" role="dialog" aria-modal="true" aria-labelledby="bank-title" onclick="if(event.target===this)closeServiceBank()">
   <section class="bank-modal">
-    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><div><h2 id="bank-title">Banco maestro de servicios</h2><p>Elige lo que necesita tu prospecto. Tu catálogo no cambia al personalizar la propuesta.</p></div><button type="button" class="bank-btn" style="min-width:44px;min-height:44px" onclick="closeServiceBank()" aria-label="Cerrar catálogo"><i class="fas fa-times"></i></button></div>
-    <div class="bank-tabs"><button type="button" class="bank-tab active" data-bank-tab="favorites" onclick="switchServiceBankTab('favorites')"><i class="fas fa-star"></i> Favoritos</button><button type="button" class="bank-tab" data-bank-tab="all" onclick="switchServiceBankTab('all')"><i class="fas fa-layer-group"></i> Todos</button><button type="button" class="bank-tab" data-bank-tab="create" onclick="switchServiceBankTab('create')"><i class="fas fa-plus"></i> Crear servicio</button></div>
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><div><h2 id="bank-title">Banco Maestro de Soluciones</h2><p>Elige lo que necesita tu prospecto. Tu catálogo no cambia al personalizar la propuesta.</p></div><button type="button" id="bank-close" class="bank-btn" style="min-width:44px;min-height:44px" onclick="closeServiceBank()" aria-label="Cerrar catálogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="bank-tabs" aria-label="Vistas del banco"><button type="button" class="bank-tab active" data-bank-tab="favorites" onclick="switchServiceBankTab('favorites')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg> Favoritos</button><button type="button" class="bank-tab" data-bank-tab="all" onclick="switchServiceBankTab('all')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="16" rx="1"/><path d="m17 5 4 14"/></svg> Todos</button><button type="button" class="bank-tab" data-bank-tab="create" onclick="switchServiceBankTab('create')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Crear servicio</button></div>
     <div id="bank-catalog-pane"><div class="bank-edit-grid"><div><label for="bank-search">Buscar solución</label><input id="bank-search" oninput="renderServiceBankItems()" placeholder="Nombre o problema"></div><div><label for="bank-filter-category">Categoría</label><select id="bank-filter-category" onchange="renderServiceBankItems()"><option value="">Todas las categorías</option></select></div></div><div id="bank-items-list" aria-live="polite"></div></div>
     <div id="bank-editor-pane" hidden>
       <input type="hidden" id="bank-edit-id">
@@ -5091,9 +5146,9 @@ body.edit-mode-active [data-slide="7"] .product-card .product-note-text:empty::b
       <label for="bank-edit-benefits">Beneficios / entregables (una línea por concepto)</label><textarea id="bank-edit-benefits" placeholder="Configuración inicial&#10;Capacitación y seguimiento"></textarea>
       <label for="bank-edit-problems">Problemas que resuelve</label><textarea id="bank-edit-problems" maxlength="2000"></textarea><label for="bank-edit-includes">Alcance: qué incluye</label><textarea id="bank-edit-includes" maxlength="2000"></textarea><label for="bank-edit-excludes">Qué no incluye</label><textarea id="bank-edit-excludes" maxlength="2000"></textarea><label for="bank-edit-requirements">Requisitos y condiciones</label><textarea id="bank-edit-requirements" maxlength="2000"></textarea><label for="bank-edit-links">Videos, demos, redes o enlaces (uno por línea, URL HTTPS)</label><textarea id="bank-edit-links" placeholder="https://www.youtube.com/...&#10;https://www.instagram.com/..."></textarea>
       <label style="display:flex;align-items:center;gap:8px"><input id="bank-edit-favorite" type="checkbox" style="width:20px;height:20px" checked> <span>Marcar como favorito</span></label>
-      <div class="bank-footer"><button type="button" class="bank-btn emph" onclick="saveServiceBankEditor()"><i class="fas fa-save"></i> Guardar en mi banco</button><button type="button" class="bank-btn" onclick="switchServiceBankTab('all')">Cancelar</button></div>
+      <div class="bank-footer"><button type="button" class="bank-btn emph" onclick="saveServiceBankEditor()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3zM7 3v7h10V3M7 21v-7h10v7"/></svg> Guardar en mi banco</button><button type="button" class="bank-btn" onclick="switchServiceBankTab('all')">Cancelar</button></div>
     </div>
-    <div class="bank-footer" id="bank-catalog-footer"><button type="button" class="bank-btn" onclick="downloadServiceBankJSON(false)"><i class="fas fa-file-export"></i> JSON solo texto y enlaces</button><button type="button" class="bank-btn" onclick="downloadServiceBankJSON(true)"><i class="fas fa-images"></i> JSON con fotos codificadas</button><button type="button" class="bank-btn" onclick="document.getElementById('bank-import-file').click()"><i class="fas fa-file-import"></i> Importar JSON</button><input id="bank-import-file" type="file" accept="application/json,.json" hidden onchange="importServiceBankJSON(event)"></div>
+    <div class="bank-footer" id="bank-catalog-footer"><button type="button" class="bank-btn" onclick="downloadServiceBankJSON(false)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg> JSON solo texto y enlaces</button><button type="button" class="bank-btn" onclick="downloadServiceBankJSON(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><path d="m3 17 6-6 4 4 3-3 5 5"/></svg> JSON con fotos codificadas</button><button type="button" class="bank-btn" onclick="document.getElementById('bank-import-file').click()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M4 16v5h16v-5"/></svg> Importar JSON</button><input id="bank-import-file" type="file" accept="application/json,.json" hidden onchange="importServiceBankJSON(event)"></div>
     <p id="bank-message" role="status" aria-live="polite"></p>
   </section>
 </div>
