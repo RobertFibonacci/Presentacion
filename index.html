@@ -1492,6 +1492,7 @@ body.edit-mode-active [data-slide="7"] .bank-card-utilities{display:flex}
 .bank-modal textarea{min-height:72px}.bank-modal .bank-edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .bank-modal .bank-footer{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .bank-modal [hidden]{display:none!important}
+#bank-items-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.bank-modal #bank-items-list .bank-item{flex-direction:column;align-items:stretch;margin:0;min-width:0}.bank-thumb{height:112px;background:#f1f1f5;border-radius:9px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#777}.bank-thumb img{width:100%;height:100%;object-fit:contain}.bank-thumb i{font-size:30px}.bank-modal .bank-flag{display:flex;align-items:center;gap:7px;font-weight:500;margin:7px 0}.bank-modal .bank-flag input{width:18px;height:18px}.bank-modal #bank-image-preview{max-width:100%;max-height:160px;object-fit:contain;margin:8px 0}.bank-modal .bank-item-actions{justify-content:flex-start}.bank-modal .bank-item p{overflow-wrap:anywhere}@media(max-width:420px){#bank-items-list{grid-template-columns:1fr}}
 [data-slide="7"] .ent-summary-row .ent-summary-bonus strong{display:block;font-size:12px;color:#25634b}
 [data-slide="7"] .ent-summary-row .ent-summary-bonus del{color:#766c78;text-decoration:line-through}
 @media(max-width:640px){.bank-modal{padding:15px}.bank-modal .bank-edit-grid{grid-template-columns:1fr}.bank-modal .bank-item{align-items:stretch;flex-direction:column}.bank-modal .bank-item-actions{justify-content:flex-start}[data-slide="7"] .bank-toolbar{padding:0 10px}[data-slide="7"] .bank-action{flex:1}}
@@ -3962,6 +3963,7 @@ body.edit-mode-active [data-slide="7"] .product-card .product-note-text:empty::b
                 CRM_STAR_IDS.forEach(id => profile.data[id] = window.CRM_STATE['prospecta_' + id] || '0');
                 CRM_ICON_IDS.forEach(id => profile.data[id] = window.CRM_STATE['prospecta_' + id] || '');
                 CRM_IMG_IDS.forEach(id => profile.data[id] = window.CRM_STATE['prospecta_' + id] || '');
+                profile.data.bank_assignments = JSON.parse(JSON.stringify(bankAssignments()));
 
                 await dbPut('profiles', profile);
                 clearProfileEdited();
@@ -4028,6 +4030,7 @@ body.edit-mode-active [data-slide="7"] .product-card .product-note-text:empty::b
                 CRM_STAR_IDS.forEach(id => profile.data[id] = window.CRM_STATE['prospecta_' + id] || '0');
                 CRM_ICON_IDS.forEach(id => profile.data[id] = window.CRM_STATE['prospecta_' + id] || '');
                 CRM_IMG_IDS.forEach(id => profile.data[id] = window.CRM_STATE['prospecta_' + id] || '');
+                profile.data.bank_assignments = JSON.parse(JSON.stringify(bankAssignments()));
                 
                 await dbPut('profiles', profile);
                 
@@ -4055,6 +4058,7 @@ body.edit-mode-active [data-slide="7"] .product-card .product-note-text:empty::b
             clearProfileEdited();
             window.CRM_STATE['prospecta_active_profile_id'] = id; 
 
+            window.CRM_STATE.prospecta_bank_assignments = {};
             if(profile.data) {
                 Object.keys(profile.data).forEach(key => {
                     window.CRM_STATE['prospecta_' + key] = profile.data[key];
@@ -4815,6 +4819,17 @@ body.edit-mode-active [data-slide="7"] .product-card .product-note-text:empty::b
         // Nunca enviamos claves administrativas al navegador ni alteramos el servidor de licencias.
         let serviceBankEntries = [];
         let serviceBankTab = 'favorites';
+        let bankEditorMedia = '', bankImageGeneration = 0, bankImageBusy = false;
+        const bankFields = ['category','problems','includes','excludes','requirements'];
+        const bankCategories = ['Aplicaciones','Configuraciones','Capacitaciones','Material comercial','Procesos comerciales','Servicios especializados'];
+        function bankExtra(x) {return Object.fromEntries(bankFields.map(k=>[k,bankText(x[k],k==='category'?100:2000)]));}
+        function bankMedia(v){return typeof v==='string' && (/^data:image\/(?:png|jpeg|webp|gif);base64,/i.test(v)||/^https:\/\//i.test(v))?v:'';}
+        function bankPreview(){const img=document.getElementById('bank-image-preview');img.hidden=!bankEditorMedia;if(bankEditorMedia)img.src=bankEditorMedia;else img.removeAttribute('src');}
+        function bankClearImage(){bankImageGeneration++;bankImageBusy=false;bankEditorMedia='';bankPreview();}
+        function bankChooseImage(event){const file=event.target.files?.[0];event.target.value='';if(!file)return;if(!/^image\/(png|jpeg|webp|gif)$/i.test(file.type)||file.size>20*1024*1024){bankNotice('Selecciona una imagen PNG, JPEG, WebP o GIF de hasta 20 MB.');return;}const generation=++bankImageGeneration;bankImageBusy=true;bankNotice('Comprimiendo imagen…');comprimirImagen(file,data=>{if(generation!==bankImageGeneration)return;bankImageBusy=false;bankEditorMedia=data;bankPreview();bankNotice('Imagen preparada.');});setTimeout(()=>{if(generation===bankImageGeneration&&bankImageBusy){bankImageBusy=false;bankImageGeneration++;bankNotice('No fue posible procesar la imagen.');}},15000);}
+        function bankAssignments(){return window.CRM_STATE.prospecta_bank_assignments || {};}
+        function bankSetFlag(id,key,value){const all=bankAssignments();all[id]={...all[id],[key]:value};window.CRM_STATE.prospecta_bank_assignments=all;saveCurrentState();renderServiceBankItems();}
+
         const BANK_CONFIG_ID = 'prospecta_master_service_bank_v1';
         function bankText(value, max = 700) { return String(value ?? '').trim().slice(0,max); }
         function bankMoney(v) { const n=Number(v);return Number.isFinite(n)&&n>=0 ? Math.round(n*100)/100 : 0; }
@@ -4849,26 +4864,34 @@ body.edit-mode-active [data-slide="7"] .product-card .product-note-text:empty::b
             if(tab!=='create') renderServiceBankItems();
         }
         function resetServiceBankEditor() {
-            ['id','name','price','description','benefits','links'].forEach(x=>{const el=document.getElementById('bank-edit-'+x);if(el)el.value='';});
-            document.getElementById('bank-edit-favorite').checked=true;
+            ['id','name','price','description','benefits','links',...bankFields].forEach(x=>{const el=document.getElementById('bank-edit-'+x);if(el)el.value='';});
+            document.getElementById('bank-edit-favorite').checked=true;bankClearImage();
         }
         function renderServiceBankItems() {
             const el=document.getElementById('bank-items-list');el.replaceChildren();
-            const list=serviceBankEntries.filter(s=>serviceBankTab!=='favorites'||s.favorite).sort((a,b)=>Number(b.favorite)-Number(a.favorite)||a.name.localeCompare(b.name,'es'));
+            const category=document.getElementById('bank-filter-category');const selected=category.value;category.replaceChildren(new Option('Todas las categorías',''),...[...new Set([...bankCategories,...serviceBankEntries.map(x=>x.category).filter(Boolean)])].map(x=>new Option(x,x)));category.value=selected;
+            const query=document.getElementById('bank-search').value.trim().toLocaleLowerCase('es');
+            const list=serviceBankEntries.filter(s=>(serviceBankTab!=='favorites'||s.favorite)&&(!category.value||s.category===category.value)&&(!query||[s.name,s.description,s.category,s.problems].join(' ').toLocaleLowerCase('es').includes(query))).sort((a,b)=>Number(b.favorite)-Number(a.favorite)||a.name.localeCompare(b.name,'es'));
             if(!list.length){const info=document.createElement('p');info.textContent=serviceBankTab==='favorites'?'No tienes favoritos todavía. En «Todos» puedes marcarlos con la estrella.':'Tu banco está vacío. Crea servicios o guarda una tarjeta existente.';el.appendChild(info);return;}
             list.forEach(entry=>{
                 const row=document.createElement('article');row.className='bank-item';
                 const content=document.createElement('div');content.style.flex='1';
                 const head=document.createElement('h3');head.textContent=entry.name;
                 const desc=document.createElement('p');desc.textContent=(entry.description||'Sin descripción')+' · Referencia '+moneyDeliverable(bankMoney(entry.price));
-                content.append(head,desc);
+                const thumb=document.createElement('div');thumb.className='bank-thumb';if(bankMedia(entry.media)){const img=document.createElement('img');img.src=entry.media;img.alt='';img.loading='lazy';thumb.append(img);}else{thumb.innerHTML='<i class="fas fa-image" aria-hidden="true"></i>';}
+                const cat=document.createElement('p');cat.textContent=entry.category||'Sin categoría';content.append(head,cat,desc);
+                const flags=bankAssignments()[entry.id]||{};
+                for(const [key,label] of [['recommended','Recomendada'],['interest','Interés del prospecto']]){const lab=document.createElement('label');lab.className='bank-flag';const check=document.createElement('input');check.type='checkbox';check.checked=Boolean(flags[key]);check.onchange=()=>bankSetFlag(entry.id,key,check.checked);lab.append(check,document.createTextNode(label));content.append(lab);}
+                const status=document.createElement('p');const cards=[...document.querySelectorAll('#z7-products-container .product-card')].filter(c=>c.dataset.serviceBankId===entry.id);status.textContent=cards.length?cards.map(c=>({cost:'Cotizada',bonus:'Bonificación',pending:'Pendiente'}[c.dataset.deliveryType]||'Cotizada')).join(' · '):'Sin cotizar';content.append(status);
                 const actions=document.createElement('div');actions.className='bank-item-actions';
                 const make=(label,icon,fn,emph=false)=>{const b=document.createElement('button');b.type='button';b.className='bank-btn'+(emph?' emph':'');b.innerHTML='<i class="fas fa-'+icon+'"></i> '+label;b.addEventListener('click',fn);actions.appendChild(b);};
-                make(entry.favorite?'★':'☆','star',()=>toggleServiceBankFavorite(entry.id));
-                make('Agregar','plus',()=>addServiceBankToProposal(entry.id),true);
+                make(entry.favorite?'Favorito':'Favorito +','star',()=>toggleServiceBankFavorite(entry.id));
+                make('Cotizar','plus',()=>addServiceBankToProposal(entry.id,'cost'),true);
+                make('Bono','gift',()=>addServiceBankToProposal(entry.id,'bonus'));
+                make('Pendiente','clock',()=>addServiceBankToProposal(entry.id,'pending'));
                 make('Editar','pen',()=>editServiceBankEntry(entry.id));
                 make('Eliminar','trash',()=>deleteServiceBankEntry(entry.id));
-                row.append(content,actions);el.appendChild(row);
+                row.append(thumb,content,actions);el.appendChild(row);
             });
         }
         async function toggleServiceBankFavorite(id) {const v=serviceBankEntries.find(x=>x.id===id);if(!v)return;v.favorite=!v.favorite;await persistServiceBank();renderServiceBankItems();}
@@ -4881,18 +4904,19 @@ body.edit-mode-active [data-slide="7"] .product-card .product-note-text:empty::b
             document.getElementById('bank-edit-description').value=e.description||'';
             document.getElementById('bank-edit-benefits').value=(e.benefits||[]).join('\n');
             document.getElementById('bank-edit-links').value=(e.links||[]).join('\n');
-            document.getElementById('bank-edit-favorite').checked=Boolean(e.favorite);
+            document.getElementById('bank-edit-favorite').checked=Boolean(e.favorite);bankFields.forEach(k=>document.getElementById('bank-edit-'+k).value=e[k]||'');bankClearImage();bankEditorMedia=bankMedia(e.media);bankPreview();
         }
         async function saveServiceBankEditor() {
+            if(bankImageBusy){bankNotice('Espera a que termine la compresión.');return;}
             const name=bankText(document.getElementById('bank-edit-name').value,120);
             if(name.length<3){bankNotice('Escribe un nombre de por lo menos 3 caracteres.');return;}
             const id=document.getElementById('bank-edit-id').value||bankId();
             const prev=serviceBankEntries.find(x=>x.id===id)||{};
             const links=document.getElementById('bank-edit-links').value.split(/\n/).map(x=>x.trim()).filter(Boolean);
             if(links.some(x=>!/^https:\/\/[^\s]+$/i.test(x))) {bankNotice('Los enlaces deben comenzar con https://');return;}
-            const next={...prev,id,name,price:bankMoney(document.getElementById('bank-edit-price').value),description:bankText(document.getElementById('bank-edit-description').value),benefits:document.getElementById('bank-edit-benefits').value.split(/\n/).map(x=>bankText(x,180)).filter(Boolean).slice(0,30),links:links.slice(0,30),favorite:document.getElementById('bank-edit-favorite').checked};
-            serviceBankEntries=serviceBankEntries.filter(x=>x.id!==id).concat(next);
-            if(await persistServiceBank()){bankNotice('Servicio guardado en tu banco.');resetServiceBankEditor();switchServiceBankTab('all');}
+            const next={...prev,...bankExtra(Object.fromEntries(bankFields.map(k=>[k,document.getElementById('bank-edit-'+k).value]))),media:bankEditorMedia,id,name,price:bankMoney(document.getElementById('bank-edit-price').value),description:bankText(document.getElementById('bank-edit-description').value),benefits:document.getElementById('bank-edit-benefits').value.split(/\n/).map(x=>bankText(x,180)).filter(Boolean).slice(0,30),links:links.slice(0,30),favorite:document.getElementById('bank-edit-favorite').checked};
+            const before=serviceBankEntries;serviceBankEntries=serviceBankEntries.filter(x=>x.id!==id).concat(next);
+            if(await persistServiceBank()){bankNotice('Servicio guardado en tu banco.');resetServiceBankEditor();switchServiceBankTab('all');}else serviceBankEntries=before;
         }
         async function deleteServiceBankEntry(id) {
             const entry=serviceBankEntries.find(x=>x.id===id);if(!entry||!confirm('¿Eliminar «'+entry.name+'» del banco maestro? Las propuestas guardadas no cambiarán.'))return;
@@ -4924,7 +4948,8 @@ body.edit-mode-active [data-slide="7"] .product-card .product-note-text:empty::b
             const links=[...card.querySelectorAll('.bank-resources a[href]')].map(a=>a.href).filter(Boolean);
             const pic=card.querySelector('.product-img-element');
             const image=(pic&&!pic.classList.contains('hidden')&&/^(data:image\/|https:\/\/)/i.test(pic.src))?pic.src:'';
-            const entry={id:bankId(),name,price,description:'',benefits:readCardBenefits(card),links,favorite:true,media:image};
+            let details={};try{details=JSON.parse(card.dataset.bankDetails||'{}');}catch{}
+            const entry={id:bankId(),name,price,description:bankText(card.querySelector('.product-short-description')?.innerText),...bankExtra(details),benefits:readCardBenefits(card),links,favorite:true,media:image};
             serviceBankEntries.push(entry);
             if(await persistServiceBank())showAppToast('Guardado en el banco: '+name);
         }
@@ -4934,15 +4959,17 @@ body.edit-mode-active [data-slide="7"] .product-card .product-note-text:empty::b
             const url=bankSafeUrl(input);if(!url){alert('Introduce una dirección HTTPS válida.');return;}
             const old=[...card.querySelectorAll('.bank-resources a[href]')].map(x=>x.href);bankCardResources(card,[...old,url]);saveCurrentState();
         }
-        function addServiceBankToProposal(id) {
+        function addServiceBankToProposal(id,mode='cost') {
             if(!isEditMode)return;
             const entry=serviceBankEntries.find(x=>x.id===id);if(!entry)return;
             addProductCard();const cards=document.querySelectorAll('#z7-products-container .product-card');const card=cards[cards.length-1];if(!card)return;
             const title=card.querySelector('.prod-title-element');if(title)title.textContent=entry.name;
             const price=card.querySelector('.price-val-element');if(price)price.textContent=moneyDeliverable(bankMoney(entry.price));
             bankCardBenefits(card,entry.benefits||[]);bankCardResources(card,entry.links||[]);
-            if(entry.media){const img=card.querySelector('.product-img-element');if(img){img.src=entry.media;img.classList.remove('hidden');const placeholder=card.querySelector('[id$="-placeholder"]');if(placeholder)placeholder.classList.add('hidden');}}
-            card.dataset.serviceBankId=id;
+            if(bankMedia(entry.media)){const img=card.querySelector('.product-img-element');if(img){img.src=entry.media;img.classList.remove('hidden');const placeholder=card.querySelector('[id$="-placeholder"]');if(placeholder)placeholder.classList.add('hidden');}}
+            card.dataset.serviceBankId=id;card.dataset.deliveryType=mode;card.dataset.bankDetails=JSON.stringify(bankExtra(entry));
+            enhanceProductChoices();const summary=card.querySelector('.product-short-description');if(summary)summary.textContent=entry.description||'';
+            const note=card.querySelector('.product-note-text');if(note)note.textContent=[['Alcance',entry.includes],['Exclusiones',entry.excludes],['Requisitos y condiciones',entry.requirements]].filter(x=>x[1]).map(x=>x.join(': ')).join('\n');
             enhanceProductChoices();calcularCotizacion();closeServiceBank();showAppToast('Agregado: '+entry.name);
             card.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
         }
@@ -4966,7 +4993,7 @@ body.edit-mode-active [data-slide="7"] .product-card .product-note-text:empty::b
             try {
                 const parsed=JSON.parse(await file.text());
                 if(!Array.isArray(parsed.items)||(parsed.schema&&parsed.schema!=='prospecta-master-services-v1'))throw Error('Formato no compatible.');
-                const cleanItems=parsed.items.slice(0,400).map(x=>({id:bankId(),name:bankText(x.name,120),price:bankMoney(x.price??x.referencePrice),description:bankText(x.description??x.shortDescription),benefits:(Array.isArray(x.benefits)?x.benefits:Array.isArray(x.deliverables)?x.deliverables:[]).slice(0,30).map(v=>bankText(v,180)),links:Array.isArray(x.links)?x.links.slice(0,30).map(bankSafeUrl).filter(Boolean):[],favorite:Boolean(x.favorite),media:typeof x.media==='string'&&/^(data:image\/|https:\/\/)/i.test(x.media)?x.media:''})).filter(x=>x.name.length>2);
+                const cleanItems=parsed.items.slice(0,400).map(x=>({...bankExtra(x),id:bankId(),name:bankText(x.name,120),price:bankMoney(x.price??x.referencePrice),description:bankText(x.description??x.shortDescription),benefits:(Array.isArray(x.benefits)?x.benefits:Array.isArray(x.deliverables)?x.deliverables:[]).slice(0,30).map(v=>bankText(v,180)),links:Array.isArray(x.links)?x.links.slice(0,30).map(bankSafeUrl).filter(Boolean):[],favorite:Boolean(x.favorite),media:bankMedia(x.media)})).filter(x=>x.name.length>2);
                 if(!confirm('¿Agregar '+cleanItems.length+' servicios al banco actual? No se eliminarán los existentes.'))return;
                 serviceBankEntries.push(...cleanItems);await persistServiceBank();renderServiceBankItems();bankNotice(cleanItems.length+' servicios importados.');
             } catch(e){bankNotice('No se pudo importar: '+e.message);}
@@ -5056,13 +5083,13 @@ body.edit-mode-active [data-slide="7"] .product-card .product-note-text:empty::b
   <section class="bank-modal">
     <div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><div><h2 id="bank-title">Banco maestro de servicios</h2><p>Elige lo que necesita tu prospecto. Tu catálogo no cambia al personalizar la propuesta.</p></div><button type="button" class="bank-btn" style="min-width:44px;min-height:44px" onclick="closeServiceBank()" aria-label="Cerrar catálogo"><i class="fas fa-times"></i></button></div>
     <div class="bank-tabs"><button type="button" class="bank-tab active" data-bank-tab="favorites" onclick="switchServiceBankTab('favorites')"><i class="fas fa-star"></i> Favoritos</button><button type="button" class="bank-tab" data-bank-tab="all" onclick="switchServiceBankTab('all')"><i class="fas fa-layer-group"></i> Todos</button><button type="button" class="bank-tab" data-bank-tab="create" onclick="switchServiceBankTab('create')"><i class="fas fa-plus"></i> Crear servicio</button></div>
-    <div id="bank-catalog-pane"><div id="bank-items-list" aria-live="polite"></div></div>
+    <div id="bank-catalog-pane"><div class="bank-edit-grid"><div><label for="bank-search">Buscar solución</label><input id="bank-search" oninput="renderServiceBankItems()" placeholder="Nombre o problema"></div><div><label for="bank-filter-category">Categoría</label><select id="bank-filter-category" onchange="renderServiceBankItems()"><option value="">Todas las categorías</option></select></div></div><div id="bank-items-list" aria-live="polite"></div></div>
     <div id="bank-editor-pane" hidden>
       <input type="hidden" id="bank-edit-id">
       <div class="bank-edit-grid"><div><label for="bank-edit-name">Nombre del servicio</label><input id="bank-edit-name" maxlength="120" placeholder="Ej. Campañas en redes sociales"></div><div><label for="bank-edit-price">Precio de referencia (MXN)</label><input id="bank-edit-price" type="number" min="0" step="0.01" placeholder="Ej. 2500"></div></div>
-      <label for="bank-edit-description">Descripción breve</label><textarea id="bank-edit-description" maxlength="700" placeholder="Explica qué recibe el cliente"></textarea>
+      <label for="bank-edit-category">Categoría</label><input id="bank-edit-category" list="bank-category-options" maxlength="100"><datalist id="bank-category-options"><option value="Aplicaciones"><option value="Configuraciones"><option value="Capacitaciones"><option value="Material comercial"><option value="Procesos comerciales"><option value="Servicios especializados"></datalist><label for="bank-image-file">Imagen de la solución</label><img id="bank-image-preview" hidden alt="Vista previa"><input id="bank-image-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" onchange="bankChooseImage(event)"><button type="button" class="bank-btn" onclick="bankClearImage()">Quitar imagen</button><label for="bank-edit-description">Descripción breve</label><textarea id="bank-edit-description" maxlength="700" placeholder="Explica qué recibe el cliente"></textarea>
       <label for="bank-edit-benefits">Beneficios / entregables (una línea por concepto)</label><textarea id="bank-edit-benefits" placeholder="Configuración inicial&#10;Capacitación y seguimiento"></textarea>
-      <label for="bank-edit-links">Videos, demos, redes o enlaces (uno por línea, URL HTTPS)</label><textarea id="bank-edit-links" placeholder="https://www.youtube.com/...&#10;https://www.instagram.com/..."></textarea>
+      <label for="bank-edit-problems">Problemas que resuelve</label><textarea id="bank-edit-problems" maxlength="2000"></textarea><label for="bank-edit-includes">Alcance: qué incluye</label><textarea id="bank-edit-includes" maxlength="2000"></textarea><label for="bank-edit-excludes">Qué no incluye</label><textarea id="bank-edit-excludes" maxlength="2000"></textarea><label for="bank-edit-requirements">Requisitos y condiciones</label><textarea id="bank-edit-requirements" maxlength="2000"></textarea><label for="bank-edit-links">Videos, demos, redes o enlaces (uno por línea, URL HTTPS)</label><textarea id="bank-edit-links" placeholder="https://www.youtube.com/...&#10;https://www.instagram.com/..."></textarea>
       <label style="display:flex;align-items:center;gap:8px"><input id="bank-edit-favorite" type="checkbox" style="width:20px;height:20px" checked> <span>Marcar como favorito</span></label>
       <div class="bank-footer"><button type="button" class="bank-btn emph" onclick="saveServiceBankEditor()"><i class="fas fa-save"></i> Guardar en mi banco</button><button type="button" class="bank-btn" onclick="switchServiceBankTab('all')">Cancelar</button></div>
     </div>
