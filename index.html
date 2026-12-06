@@ -659,6 +659,53 @@
         [data-slide="4"] .edit-only { font-size: 0.9rem; }
         [data-slide="4"] > .mt-8.text-center { font-size: clamp(1.18rem, 4.5vw, 1.35rem) !important; }
 
+        /* Ajustes de interfaz solicitados: conservar avances y limpiar focos visuales */
+        [data-slide="7"] > h2,
+        [data-slide="7"] > h1,
+        [data-slide="7"] > .solution-guide,
+        [data-slide="4"] > h2,
+        [data-slide="4"] > h1,
+        #audit-observations,
+        #audit-controls {
+            display: none !important;
+        }
+        [data-slide="7"] {
+            padding-top: 0 !important;
+        }
+        [data-slide="7"] #z7-products-container {
+            margin-top: 0 !important;
+            padding-top: 0 !important;
+        }
+        [data-slide="4"] .comparison-four-grid {
+            margin-top: 0 !important;
+        }
+        [data-slide="4"] .comparison-four-grid > .w-full:first-child,
+        [data-slide="4"] .comparison-four-grid > .w-full.mt-4 {
+            margin-top: 0 !important;
+        }
+        [data-slide="4"] .flex.items-center.justify-center.-mx-4 {
+            padding-top: 0 !important;
+            margin-top: 0 !important;
+        }
+        [data-slide="4"] .comparison-four-grid .flex.items-center.gap-3.mb-4 h3,
+        [data-slide="4"] .comparison-four-grid .flex.items-center.gap-3.mb-4 i {
+            color: var(--light-text) !important;
+        }
+        [data-slide="3"] > h2,
+        [data-slide="3"] > h1,
+        [data-slide="3"] > p,
+        [data-slide="6"] > i,
+        [data-slide="6"] > h1,
+        [data-slide="6"] > p {
+            color: var(--light-text) !important;
+            opacity: 1 !important;
+            text-shadow: none !important;
+        }
+        [data-slide="3"] > h2,
+        [data-slide="6"] > i {
+            color: var(--light-muted) !important;
+        }
+
         @media (max-width: 767px) {
             header { padding-left: 12px !important; padding-right: 12px !important; }
             .quick-action-label { display: none; }
@@ -1881,7 +1928,7 @@ body.edit-mode-active [data-slide="7"] .product-card .product-note-text:empty::b
         </div>
     </header>
 
-<nav id="prospecta-workbar" aria-label="Herramientas de auditoría"><button type="button"  onclick="if(!notesVisible) toggleNotes(); switchSidebarTab('perfiles');"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/></svg><span>Perfiles</span></button><button type="button" id="workbar-bank" aria-haspopup="dialog" aria-expanded="false" onclick="openServiceBank()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="16" rx="1"/><path d="m17 5 4 14"/></svg><span>Banco de soluciones</span></button><button type="button" title="Comparación y observaciones de auditoría" onclick="goToSlide(4); renderAuditObservations(); document.getElementById('audit-observations').scrollIntoView({block:'start'});"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6m-6 4h6"/></svg><span>Observaciones</span></button><button type="button"  onclick="goToSlide(7); toggleProposalReveal(true);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6m-6 4h6m-6 4h3"/></svg><span>Cotización</span></button></nav>
+<nav id="prospecta-workbar" aria-label="Herramientas de auditoría"><button type="button"  onclick="if(!notesVisible) toggleNotes(); switchSidebarTab('perfiles');"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/></svg><span>Perfiles</span></button><button type="button" id="workbar-bank" aria-haspopup="dialog" aria-expanded="false" onclick="openServiceBank()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="16" rx="1"/><path d="m17 5 4 14"/></svg><span>Banco de soluciones</span></button><button type="button" title="Ir a la comparación de competidores" onclick="goToSlide(4); setTimeout(() => { document.getElementById('comp-carousel-container')?.scrollIntoView({block:'start', behavior:'smooth'}); }, 80);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6m-6 4h6"/></svg><span>Observaciones</span></button><button type="button"  onclick="goToSlide(7); toggleProposalReveal(true);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6m-6 4h6m-6 4h3"/></svg><span>Cotización</span></button></nav>
     <main class="flex-1 flex relative overflow-hidden bg-pattern-dark z-10">
         
         <div id="presentation-area" class="flex-1 w-full flex flex-col items-center justify-start p-4 pt-6 md:px-8 lg:p-12 transition-all duration-300 overflow-y-auto overscroll-y-contain">
@@ -4878,7 +4925,7 @@ body.edit-mode-active [data-slide="7"] .product-card .product-note-text:empty::b
         function auditLink(id,serviceId){const a=auditObservations(),o=a.find(x=>x.id===id),s=serviceBankEntries.find(x=>x.id===serviceId);if(!o||!s)return;if(!o.solutions.some(x=>x.id===serviceId)){o.solutions.push({id:s.id,name:s.name,description:s.description||''});auditCommit(a);}bankNotice('Solución vinculada: '+s.name);}
         function auditPick(id){openServiceBank();auditTarget=id;renderServiceBankItems();}
         function renderAuditObservations(){const list=document.getElementById('audit-observation-list');if(!list)return;list.replaceChildren();const a=auditObservations();if(!a.length){list.textContent='Aún no hay observaciones registradas.';return;}for(const o of a){const card=document.createElement('article');card.className='audit-observation-card';const title=document.createElement('strong');title.textContent=o.text;const status=document.createElement('p');status.textContent=o.solutions.length?'Solución asignada · '+o.solutions.length:'Problema detectado · sin solución';card.append(title,status);for(const s of o.solutions){const row=document.createElement('div');row.className='audit-solution-row';const name=document.createElement('span');name.textContent=s.name;row.append(name,auditButton('Desvincular',()=>{o.solutions=o.solutions.filter(x=>x.id!==s.id);auditCommit(a);}));card.append(row);}card.append(auditButton('Asignar solución',()=>auditPick(o.id)),auditButton('Editar',()=>{const text=prompt('Editar observación',o.text);if(text&&text.trim()){o.text=text.trim().slice(0,2000);auditCommit(a);}}),auditButton('Eliminar',()=>{if(confirm('¿Eliminar esta observación y sus vínculos? La cotización no cambiará.'))auditCommit(a.filter(x=>x.id!==o.id));}));card.ondragover=e=>{if(e.dataTransfer.types.includes('application/x-prospecta-service'))e.preventDefault();};card.ondrop=e=>{const id=e.dataTransfer.getData('application/x-prospecta-service');if(id){e.preventDefault();auditLink(o.id,id);}};list.append(card);}}
-        document.getElementById('audit-observation-form').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('audit-observation-text'),text=input.value.trim();if(!text)return;auditCommit([...auditObservations(),{id:bankId(),text,solutions:[]}]);input.value='';});
+        const auditObservationForm=document.getElementById('audit-observation-form'); if(auditObservationForm){auditObservationForm.addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('audit-observation-text'),text=input.value.trim();if(!text)return;auditCommit([...auditObservations(),{id:bankId(),text,solutions:[]}]);input.value='';});}
         const BANK_CONFIG_ID = 'prospecta_master_service_bank_v1';
         function bankText(value, max = 700) { return String(value ?? '').trim().slice(0,max); }
         function bankMoney(v) { const n=Number(v);return Number.isFinite(n)&&n>=0 ? Math.round(n*100)/100 : 0; }
